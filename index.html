@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSONL Editor</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <header>
+            <h1>JSONL Editor</h1>
+            <div class="header-actions">
+                <button id="exportBtn" class="btn btn-primary">匯出 JSONL</button>
+            </div>
+        </header>
+
+        <main>
+            <!-- 左側：JSONL 列表視圖 -->
+            <aside id="listPanel" class="panel">
+                <div class="panel-header">
+                    <h2>JSONL 資料列表</h2>
+                    <div class="panel-actions">
+                        <button id="sortAscBtn" class="btn btn-small" title="升序排序">↑</button>
+                        <button id="sortDescBtn" class="btn btn-small" title="降序排序">↓</button>
+                    </div>
+                </div>
+
+                <div class="paste-area">
+                    <textarea id="jsonlInput" placeholder="貼上 JSONL 內容到這裡...&#10;每行一個 JSON 物件&#10;&#10;範例:&#10;{&quot;name&quot;: &quot;Alice&quot;, &quot;age&quot;: 30}&#10;{&quot;name&quot;: &quot;Bob&quot;, &quot;age&quot;: 25}"></textarea>
+                    <button id="parseBtn" class="btn btn-primary">解析 JSONL</button>
+                </div>
+
+                <div id="itemsList" class="items-list"></div>
+            </aside>
+
+            <!-- 右側：JSON 樹狀編輯器 -->
+            <section id="editorPanel" class="panel">
+                <div class="panel-header">
+                    <h2>JSON 編輯器</h2>
+                    <div class="panel-actions">
+                        <button id="saveItemBtn" class="btn btn-success" style="display: none;">儲存變更</button>
+                        <button id="cancelEditBtn" class="btn btn-secondary" style="display: none;">取消</button>
+                    </div>
+                </div>
+
+                <div id="emptyState" class="empty-state">
+                    <p>👈 從左側列表選擇一筆資料開始編輯</p>
+                </div>
+
+                <div id="treeEditor" class="tree-editor" style="display: none;"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="index.ts" type="module"></script>
+</body>
+</html>
